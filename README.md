@@ -6,11 +6,10 @@ A full-stack web application that allows users to upload images and automaticall
 
 ## Overview
 
-This project is built using a **monorepo architecture**, combining both frontend and backend in a single repository for easier development and deployment.
-
 * Upload an image
-* Process it using AI-based background removal
-* Download the processed image
+* Backend processes it using AI
+* Background is removed
+* Result is stored and returned to user
 
 ---
 
@@ -20,23 +19,23 @@ This project is built using a **monorepo architecture**, combining both frontend
 
 * React.js
 * HTML, CSS, JavaScript
-* Axios (API communication)
+* Axios
 
 ### 🔹 Backend
 
 * Django
 * Django REST Framework
 * Python
-* AI Model (Background Removal)
+* AI Background Removal
 
 ---
 
 ## 📁 Project Structure
 
-```
+```bash
 image-bg-removal/
-├── backend/     # Django backend (API + image processing)
-├── frontend/    # React frontend (UI)
+├── backend/      # Django API + image processing
+├── frontend/     # React UI
 └── README.md
 ```
 
@@ -44,20 +43,13 @@ image-bg-removal/
 
 ## ⚙️ Installation & Setup
 
-### 🔸 1. Clone the Repository
+### 🔸 Backend
 
-```
-git clone https://github.com/yourusername/image-bg-removal.git
-cd image-bg-removal
-```
-
----
-
-### 🔸 2. Backend Setup (Django)
-
-```
+```bash
 cd backend
 python -m venv venv
+
+# Activate virtual environment
 source venv/bin/activate   # Linux/Mac
 venv\Scripts\activate      # Windows
 
@@ -66,70 +58,99 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Backend runs on:
-👉 http://127.0.0.1:8000/
-
 ---
 
-### 🔸 3. Frontend Setup (React)
+### 🔸 Frontend
 
-Open a new terminal:
-
-```
+```bash
 cd frontend
 npm install
 npm start
 ```
 
-Frontend runs on:
-👉 http://localhost:3000/
-
 ---
 
-## 🔗 API Integration
-
-Make sure the frontend is connected to backend:
-
-Example:
+## 🔗 API Example
 
 ```
-http://localhost:8000/api/remove-bg/
+POST /api/remove-bg/
 ```
 
 ---
 
 ## ✨ Features
 
-* Upload image from device
-* Automatic background removal
-* Fast processing using AI
-* Download processed image
-* Clean and responsive UI
+* 📤 Upload images
+* 🤖 AI-based background removal
+* ☁️ Store images in AWS S3
+* ⚡ Fast processing
+* 📥 Download processed images
+* 📱 Responsive UI
+
+---
+
+## ☁️ Deployment (AWS)
+
+This project is deployed using **Amazon Web Services (AWS)** with both frontend and backend hosted on EC2 and file storage handled via S3.
+
+### 🔹 Backend (EC2)
+
+* Hosted on AWS EC2
+* Configured with:
+
+  * Gunicorn (WSGI server)
+  * Nginx (reverse proxy)
+* Handles API requests and AI processing
+
+### 🔹 Frontend (EC2)
+
+* React app is built and served from EC2
+* Nginx is used to serve static frontend files
+
+### 🔹 File Storage (S3)
+
+* AWS S3 is used to store:
+
+  * Uploaded images
+  * Processed output images
+* Provides scalable and reliable storage
+
+---
+
+## 🧠 Architecture
+
+```
+User → EC2 (Frontend - React via Nginx)
+     → EC2 (Backend - Django API)
+     → Process Image
+     → Store in S3
+     → Return Image URL
+```
 
 ---
 
 ## 🔒 Security & Handling
 
-* Validates uploaded files
-* Handles large image processing safely
-* Prevents invalid file uploads
+* File validation before processing
+* Secure API handling
+* Safe storage using AWS S3
 
 ---
 
-## 📸 Future Improvements
+## 📈 Future Improvements
 
-* Drag & drop upload
 * User authentication
 * Image history
-* Cloud storage integration (AWS S3)
-* Deploy with Docker
+* Drag & drop upload
+* CloudFront (CDN) integration
+* Docker-based deployment
+* CI/CD pipeline
 
 ---
 
-## 🌐 Deployment (Planned)
+## 💬 Interview Explanation
 
-* Backend: Render / AWS
-* Frontend: Vercel / Netlify
+> I developed a full-stack AI-based image background removal system using Django and React. Both frontend and backend are deployed on AWS EC2 instances with Nginx and Gunicorn. I integrated AWS S3 for storing uploaded and processed images, ensuring scalability and efficient file handling.
 
 ---
 
@@ -140,6 +161,6 @@ Python Developer | Django | React
 
 ---
 
-## ⭐ Show Your Support
+## ⭐ Support
 
 If you like this project, give it a ⭐ on GitHub!
